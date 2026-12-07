@@ -80,6 +80,16 @@ def test_reel_band_bonus_adds_one_point():
 
 # --- find_clips ---
 
+@pytest.mark.parametrize("opening, tail, expected", [
+    ("word " * 15, "remarkable finish", ("word " * 15).rstrip()),
+    ("word " * 15, "value follows", "word " * 15 + "value"),
+    ("", "x" * 90, "x" * 80),
+])
+def test_find_clips_trims_titles_at_word_boundaries(opening, tail, expected):
+    clip = find_clips(segs((24, opening + tail)))["clips"][0]
+    assert clip["title"] == expected
+
+
 def test_find_clips_returns_ranker_and_debate():
     r = find_clips(json.loads(EXAMPLE.read_text()))
     assert r["ranker"] == "heuristic"

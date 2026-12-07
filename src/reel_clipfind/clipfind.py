@@ -110,13 +110,16 @@ def _clip_dict(i, c, reason=""):
     text = c["text"].strip()
     first_sentence = re.split(r"(?<=[.!?])\s+", text)[0][:90]
     hook = first_sentence if first_sentence else text[:90]
+    title = hook[:80]
+    if len(hook) > 80 and not hook[80].isspace():
+        title = re.sub(r"\s+\S*$", "", title)
     if not reason:
         top = max(c["scores"], key=lambda k: c["scores"][k]
                   if k != "overall" else -1)
         reason = (f"Top {top} score {c['scores'][top]}/10 in this window; "
                   f"hook lands in the first seconds; ends on a complete thought.")
     return {"id": f"clip-{i + 1:02d}", "start": c["start"], "end": c["end"],
-            "title": hook[:80], "hook": hook,
+            "title": title.rstrip(), "hook": hook,
             "reason": reason,
             "scores": c["scores"], "retention": c["retention"],
             "evidence": text}
