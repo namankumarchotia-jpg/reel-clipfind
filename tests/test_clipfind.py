@@ -161,6 +161,15 @@ def test_cooking_example_ranks_at_least_one_clip():
 
 # --- CLI ---
 
+def test_cli_rejects_inverted_duration_bounds_before_reading_input(tmp_path, capsys):
+    missing = tmp_path / "missing.json"
+    assert main([str(missing), "--min-seconds", "60", "--max-seconds", "15"]) == 2
+    output = capsys.readouterr()
+    assert not output.out
+    assert "--min-seconds must be less than or equal to --max-seconds" in output.err
+    assert "Traceback" not in output.err
+
+
 def test_cli_end_to_end_on_example(tmp_path, capsys):
     rc = main([str(EXAMPLE)])
     assert rc == 0

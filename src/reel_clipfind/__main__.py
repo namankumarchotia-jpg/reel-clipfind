@@ -34,6 +34,11 @@ def main(argv=None):
                    help="write the JSON result to this file")
     args = p.parse_args(argv)
 
+    if args.min_seconds > args.max_seconds:
+        print("error: --min-seconds must be less than or equal to --max-seconds",
+              file=sys.stderr)
+        return 2
+
     if not args.transcript.exists():
         print(f"error: transcript file not found: {args.transcript}",
               file=sys.stderr)
