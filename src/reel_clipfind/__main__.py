@@ -60,6 +60,7 @@ def main(argv=None):
             print(f"{c['id']}: {c['start']}-{c['end']}s "
                   f"overall {c['scores']['overall']}/10 "
                   f"retention {c['retention']}/10 — {c['title']}")
+            print(f"  {c['reason']}")
     else:
         print(json.dumps(result, indent=2))
     return 0

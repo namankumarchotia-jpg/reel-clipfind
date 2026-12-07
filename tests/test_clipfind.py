@@ -176,6 +176,9 @@ def test_cli_summary(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "clip-01" in out and "clip-02" in out
     assert "overall" in out
+    expected = find_clips(json.loads(EXAMPLE.read_text(encoding="utf-8")), count=2)
+    for clip in expected["clips"]:
+        assert f"  {clip['reason']}" in out.splitlines()
 
 
 def test_cli_out_writes_file(tmp_path):
