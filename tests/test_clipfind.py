@@ -54,6 +54,10 @@ def test_score_text_scores_capped_at_ten():
     assert all(0 <= v <= 10 for v in s.values())
 
 
+def test_conflict_words_alone_do_not_change_the_rubric_scores():
+    assert score_text("wrong versus banned") == score_text("tables and chairs")
+
+
 # --- windows ---
 
 def test_windows_respect_min_and_max():

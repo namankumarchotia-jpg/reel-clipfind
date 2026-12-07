@@ -8,8 +8,7 @@ with no transcript evidence is never returned.
 """
 import re
 
-# Virality rubric: hook, emotional peak, opinion bomb, revelation,
-# conflict, quotable line, story peak, practical value.
+# Transcript rubric: hook, emotion, practical value, and shareability.
 HOOK_WORDS = {"stop", "nobody", "secret", "truth", "mistake", "never",
               "always", "everyone", "why", "how", "what if", "imagine",
               "look", "listen", "wait", "first", "last", "only", "free",
@@ -21,9 +20,6 @@ EMOTION_WORDS = {"love", "hate", "fear", "scared", "angry", "amazing",
 VALUE_WORDS = {"how to", "step", "first", "second", "tip", "trick",
                "rule", "never", "always", "avoid", "save", "earn",
                "money", "learn", "start", "stop", "do this"}
-CONFLICT_WORDS = {"but", "however", "wrong", "lie", "fake", "scam",
-                  "fight", "against", "versus", "debate", "argue",
-                  "disagree", "controversial", "banned"}
 
 
 def _score_text(text):

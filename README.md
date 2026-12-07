@@ -75,6 +75,8 @@ Candidate windows use segments in start-time order, even if the input is shuffle
 
 ## How it scores
 
+Conflict-related words do not add a separate score.
+
 Four scores, 0–10 each, from the words in the window:
 
 - **Hook** — strong opening words in the first few words
