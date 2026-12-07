@@ -66,7 +66,7 @@ def _windows(segments, min_s, max_s):
     return wins
 
 
-def _heuristic_rank(transcript, count, min_s, max_s):
+def _heuristic_rank(transcript, count, min_s, max_s, band_bonus=1.0):
     segs = sorted(transcript["segments"], key=lambda segment: segment["start"])
     wins = _windows(segs, min_s, max_s)
     scored = []
@@ -79,7 +79,7 @@ def _heuristic_rank(transcript, count, min_s, max_s):
         # that then fail the duration gate.
         dur = w["end"] - w["start"]
         if 20 <= dur <= 30:
-            overall = round(overall + 1.0, 1)
+            overall = round(overall + band_bonus, 1)
         # Retention estimate: hook strength in the first 3 seconds of the
         # window + a complete thought (ends on sentence end) holds viewers.
         first3 = w["text"][:60]
@@ -122,7 +122,7 @@ def _clip_dict(i, c, reason=""):
             "evidence": text}
 
 
-def find_clips(transcript, count=5, min_seconds=15, max_seconds=60):
+def find_clips(transcript, count=5, min_seconds=15, max_seconds=60, band_bonus=1.0):
     """Rank the best clip windows in a transcript.
 
     ``transcript`` is ``{"segments": [{"start", "end", "text"}, ...]}``.
@@ -135,7 +135,7 @@ def find_clips(transcript, count=5, min_seconds=15, max_seconds=60):
         raise RuntimeError("no transcript segments — feed in a transcript "
                            "with segments first")
     cands = _heuristic_rank(transcript, max(count * 3, 10),
-                            min_seconds, max_seconds)
+                            min_seconds, max_seconds, band_bonus)
     if not cands:
         raise RuntimeError("no clip window fits the length limits — "
                            "the transcript may be too short")

@@ -72,6 +72,10 @@ reel-clipfind examples/transcript.json --min-seconds 20 --max-seconds 30 --out c
 
 The transcript file is `{"segments": [{"start", "end", "text"}, ...]}`.
 Candidate windows use segments in start-time order, even if the input is shuffled.
+Set `band_bonus=0` in `find_clips` or pass `--band-bonus 0` on the command line
+to disable the default one-point preference for clips between 20 and 30 seconds.
+Set `band_bonus=0` in `find_clips` or pass `--band-bonus 0` on the command line
+to disable the default one-point preference for clips between 20 and 30 seconds.
 
 ## How it scores
 

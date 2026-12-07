@@ -28,6 +28,8 @@ def main(argv=None):
                    help="shortest clip in seconds (default 15)")
     p.add_argument("--max-seconds", type=float, default=60,
                    help="longest clip in seconds (default 60)")
+    p.add_argument("--band-bonus", type=float, default=1.0,
+                   help="extra score for 20–30 second clips (default 1.0)")
     p.add_argument("--summary", action="store_true",
                    help="print a short human-readable summary instead of JSON")
     p.add_argument("--out", type=Path, default=None,
@@ -47,7 +49,8 @@ def main(argv=None):
     try:
         result = find_clips(transcript, count=args.count,
                             min_seconds=args.min_seconds,
-                            max_seconds=args.max_seconds)
+                            max_seconds=args.max_seconds,
+                            band_bonus=args.band_bonus)
     except RuntimeError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1

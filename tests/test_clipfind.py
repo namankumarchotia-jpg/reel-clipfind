@@ -80,6 +80,13 @@ def test_reel_band_bonus_adds_one_point():
 
 # --- find_clips ---
 
+def test_find_clips_can_turn_off_the_reel_band_bonus():
+    transcript = segs((24, "Stop and listen."))
+    default = find_clips(transcript)["clips"][0]["scores"]["overall"]
+    disabled = find_clips(transcript, band_bonus=0)["clips"][0]["scores"]["overall"]
+    assert default == pytest.approx(disabled + 1.0)
+
+
 def test_find_clips_returns_ranker_and_debate():
     r = find_clips(json.loads(EXAMPLE.read_text()))
     assert r["ranker"] == "heuristic"
@@ -160,6 +167,13 @@ def test_cooking_example_ranks_at_least_one_clip():
 
 
 # --- CLI ---
+
+def test_cli_passes_through_the_band_bonus(capsys):
+    assert main([str(EXAMPLE), "--band-bonus", "0"]) == 0
+    actual = json.loads(capsys.readouterr().out)
+    expected = find_clips(json.loads(EXAMPLE.read_text(encoding="utf-8")), band_bonus=0)
+    assert actual == expected
+
 
 def test_cli_end_to_end_on_example(tmp_path, capsys):
     rc = main([str(EXAMPLE)])
