@@ -30,7 +30,7 @@ def _score_text(text):
     """Heuristic rubric scores (0-10 each) from the transcript text."""
     words = re.findall(r"[a-z']+", text.lower())
     n = max(1, len(words))
-    hook = min(10, 4 + sum(1 for w in words[:8] if w in HOOK_WORDS) * 2)
+    hook = min(10, 4 + 2 * len(HOOK_WORDS.intersection(words[:8])))
     emotion = min(10, sum(1 for w in words if w in EMOTION_WORDS) * 2)
     value = min(10, sum(1 for w in words if w in VALUE_WORDS) * 2)
     share = min(10, (3 if re.search(r"\b(you|your|we|us)\b", text.lower()) else 0)

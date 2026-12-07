@@ -79,7 +79,8 @@ Four scores, 0–10 each, from the words in the window:
 
 - **Hook** — strong opening words in the first few words
   ("stop", "nobody", "secret", "truth", "mistake", "why", "how",
-  "imagine", "warning", ...). Base 4, up to 10.
+  "imagine", "warning", ...). Each distinct hook word in the first eight words
+  contributes once. Base 4, up to 10.
 - **Emotion** — emotional words ("amazing", "shocking", "fear",
   "proud", "regret", "dream", ...).
 - **Value** — practical-value words ("how to", "step", "tip",

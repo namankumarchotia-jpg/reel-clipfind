@@ -34,6 +34,11 @@ def test_score_text_plain_text_hook_stays_at_base():
     assert score_text("The cat sat on the mat all afternoon.")["hook"] == 4
 
 
+def test_score_text_counts_each_opening_hook_word_once():
+    assert score_text("Stop stop STOP now and listen to this warning")["hook"] == 8
+    assert score_text("Stop stop stop here then read a sentence")["hook"] == 6
+
+
 def test_score_text_emotion_words_raise_emotion():
     s = score_text("It was amazing and shocking, I was so proud and scared.")
     assert s["emotion"] >= 8
